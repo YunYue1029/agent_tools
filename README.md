@@ -29,6 +29,7 @@ skills delegate into both.
 | [`diagnosing-bugs`](skills/diagnosing-bugs/SKILL.md) | Six-phase loop for hard bugs; build the feedback loop first |
 | [`explain`](skills/explain/SKILL.md) | Explain project code, or a general technical concept |
 | [`interrogate`](skills/interrogate/SKILL.md) | Quiz you on your own diff — where a secret really lives, what the defaults are — so you understand what you changed |
+| [`readme`](skills/readme/SKILL.md) | Keep a README a short entry point — what, install, one example, links — under 150 lines |
 | [`pr-description`](skills/pr-description/SKILL.md) | Reviewer-friendly PR description from the branch diff |
 | [`origin-sync`](skills/origin-sync/SKILL.md) | Rebase onto `origin/main` and force-push back safely |
 
@@ -59,7 +60,14 @@ context only when Claude opens a matching file.
 | Rule | Applies to |
 | --- | --- |
 | [`coding-style`](rules/coding-style.md) | Backend entry points — the chain is the function, nodes hold the detail |
-| [`ui-copy`](rules/ui-copy.md) | Frontend components — no description line under a label |
+| [`api-errors`](rules/api-errors.md) | Endpoints — use the project's error handling; otherwise one error shape and a fixed status-code map |
+| [`data-access`](rules/data-access.md) | Database code — transactions, no N+1, parameterized queries, append-only migrations |
+| [`api-security`](rules/api-security.md) | Endpoints and config — per-record authorization, secrets from config, nothing sensitive in logs |
+| [`external-calls`](rules/external-calls.md) | Service clients — timeouts, safe retries, responses parsed at the edge |
+| [`ui-copy`](rules/ui-copy.md) | Frontend components — explanations go in a tooltip, not on the screen |
+| [`ui-states`](rules/ui-states.md) | Frontend components — loading, refreshing, empty, filtered-empty, and error all rendered |
+| [`ui-forms`](rules/ui-forms.md) | Frontend components — submit stays usable, errors sit by their field, input is never lost |
+| [`ui-components`](rules/ui-components.md) | Frontend components — reuse the project's components and tokens, keep them keyboard-operable |
 
 Tune each rule's `paths` globs to the layout of the project you drop it into; a glob
 that matches nothing means the rule never loads.
