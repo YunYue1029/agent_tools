@@ -12,7 +12,7 @@ Two ways in:
 - **After building or changing a feature** — cover what changed.
 - **The user gives a direction** ("deleting a project removes its tasks", "a non-admin can't approve") — build exactly that case, in the layer it belongs to, and run it.
 
-Invoking this skill is the request to run the tests it writes. Run those, not the whole suite, and still leave linters and formatters to the user.
+Invoking this skill is the request to run the tests it writes. Run those, not the whole suite, then lint and format the files you changed with the project's own tools.
 
 ## The three layers
 

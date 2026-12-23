@@ -48,7 +48,7 @@ hidden from the `/` menu, loaded when Claude judges the situation matches.
 | [`principle-model-the-domain`](skills/principle-model-the-domain/SKILL.md) | Writing stateful or branchy logic — encode the domain in a structure |
 | [`principle-guard-the-edges`](skills/principle-guard-the-edges/SKILL.md) | Wiring validation or adapters — guard where data enters, trust types inside |
 
-They install with the skills — the `ln -s` command below picks them up.
+They install with the skills — the `ln -sfn` command below picks them up.
 
 ## Rules
 
@@ -74,26 +74,41 @@ that matches nothing means the rule never loads.
 
 ## Installing
 
-Claude Code discovers skills in `~/.claude/skills/` (personal, available in
-every project) and `.claude/skills/` (project-local). Symlink them so edits
-here take effect immediately:
+Clone this repo, then symlink its files into `~/.claude/`, so edits here take effect
+in every project. Run these from the repo root:
 
 ```bash
-ln -s "$PWD/skills"/* ~/.claude/skills/
+mkdir -p ~/.claude/skills ~/.claude/rules
+ln -sfn "$PWD/skills"/* ~/.claude/skills/
+ln -sfn "$PWD/rules"/* ~/.claude/rules/
+ln -s "$PWD/global/CLAUDE.md" ~/.claude/CLAUDE.md
 ```
 
-Or copy a single skill if you only want one:
+[`global/CLAUDE.md`](global/CLAUDE.md) holds the preferences that apply everywhere. The
+last command stops if `~/.claude/CLAUDE.md` already exists: merge what you want to keep
+into this one, move the old file away, and run it again.
+
+To use a rule in one project only, copy it to that project's `.claude/rules/` instead.
+
+### MCP servers
+
+The skills and preferences use two local servers. Start each from its own repo, then
+register it once for all projects:
+
+| Server | Used for | Start it |
+| --- | --- | --- |
+| [testing-tool](https://github.com/YunYue1029/testing-tool) | Endpoint and flow tests in the `testing` skill | `npm run install:all`, then `npm run dev` |
+| [flowmap](https://github.com/YunYue1029/flowmap) | Flowcharts of a project's features | `docker compose up -d --build` |
 
 ```bash
-cp -r skills/grilling ~/.claude/skills/
+claude mcp add --transport http --scope user testing-tool http://localhost:8765/mcp
+claude mcp add --transport http --scope user flowmap http://localhost:7630/mcp
 ```
 
-Rules live alongside them, in `~/.claude/rules/` or a project's `.claude/rules/`.
-They are usually worth scoping per project rather than installing globally:
+### Updating
 
-```bash
-cp rules/coding-style.md /path/to/project/.claude/rules/
-```
+Run `git pull`. Linked files update by themselves; repeat the two `ln -sfn` commands
+when a skill or rule was added. Pull flowmap and testing-tool in their own repos.
 
 ## Language
 
